@@ -1,0 +1,88 @@
+<mxfile host="app.diagrams.net" agent="ChatGPT">
+  <diagram id="kirana-architecture" name="System Architecture">
+    <mxGraphModel dx="1536" dy="845" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1169" pageHeight="827" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="user" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f5f5f5;strokeColor=#666666;fontStyle=1;fontSize=16;" value="Kirana Shop Owner" vertex="1">
+          <mxGeometry height="55" width="300" x="420" y="20" as="geometry" />
+        </mxCell>
+        <mxCell id="browser" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f5f5f5;strokeColor=#666666;fontSize=14;" value="Web Browser" vertex="1">
+          <mxGeometry height="55" width="300" x="420" y="100" as="geometry" />
+        </mxCell>
+        <mxCell id="ui" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=14;" value="React UI\nPages &amp; Components" vertex="1">
+          <mxGeometry height="75" width="220" x="165" y="255" as="geometry" />
+        </mxCell>
+        <mxCell id="voice" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=14;" value="Voice Input\nBrowser Speech Recognition" vertex="1">
+          <mxGeometry height="75" width="250" x="455" y="255" as="geometry" />
+        </mxCell>
+        <mxCell id="apiClient" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=14;" value="API Client\nFetch API" vertex="1">
+          <mxGeometry height="75" width="200" x="775" y="255" as="geometry" />
+        </mxCell>
+        <mxCell id="backendBoundary" parent="1" style="rounded=1;whiteSpace=wrap;html=1;verticalAlign=top;align=center;spacingTop=10;fontStyle=1;fontSize=16;dashed=1;strokeColor=#d6b656;fillColor=#fff2cc;fillStyle=dashed;" value="BACKEND – Spring Boot (Modular Monolith)" vertex="1">
+          <mxGeometry height="235" width="900" x="120" y="440" as="geometry" />
+        </mxCell>
+        <mxCell id="controller" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=14;" value="Controller Layer\nREST endpoints" vertex="1">
+          <mxGeometry height="75" width="220" x="165" y="510" as="geometry" />
+        </mxCell>
+        <mxCell id="hQQsIbD3KSWa8Al-bc84-1" edge="1" parent="1" source="service" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.5;exitY=1;exitDx=0;exitDy=0;defaultLabelBackgroundColor=page;labelPadding=0 4;startArrow=blockThin;startFill=1;" target="backendBoundary">
+          <mxGeometry relative="1" x="0.0105" as="geometry" />
+        </mxCell>
+        <mxCell id="service" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=14;" value="Service Layer\nBusiness logic" vertex="1">
+          <mxGeometry height="75" width="220" x="455" y="510" as="geometry" />
+        </mxCell>
+        <mxCell id="repository" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=14;" value="Repository Layer\nSpring Data JPA" vertex="1">
+          <mxGeometry height="75" width="220" x="745" y="510" as="geometry" />
+        </mxCell>
+        <mxCell id="jpa" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=13;" value="JPA / Hibernate" vertex="1">
+          <mxGeometry height="42" width="220" x="455" y="610" as="geometry" />
+        </mxCell>
+        <mxCell id="database" parent="1" style="shape=cylinder;whiteSpace=wrap;html=1;boundedLbl=1;backgroundOutline=1;size=15;fillColor=#e1d5e7;strokeColor=#9673a6;fontSize=14;" value="MySQL Database\nProducts · Customers · Sales\nSale Items · Ledger · Stock Transactions" vertex="1">
+          <mxGeometry height="90" width="420" x="365" y="735" as="geometry" />
+        </mxCell>
+        <mxCell id="e1" edge="1" parent="1" source="user" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeWidth=1.6;" target="browser" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e2" edge="1" parent="1" source="browser" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeWidth=1.6;" target="ui" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e3" edge="1" parent="1" source="ui" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;endFill=1;strokeWidth=1.4;" target="voice" value="Voice / manual input">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e4" edge="1" parent="1" source="ui" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;endFill=1;strokeWidth=1.4;" target="apiClient" value="UI actions">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e5" edge="1" parent="1" source="apiClient" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeWidth=1.6;" target="controller" value="HTTP REST / JSON">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e6" edge="1" parent="1" source="controller" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeWidth=1.6;" target="service" value="Calls">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e7" edge="1" parent="1" source="service" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeWidth=1.6;" target="repository" value="Data access">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e8" edge="1" parent="1" source="repository" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeWidth=1.6;" target="jpa" value="ORM">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e9" edge="1" parent="1" source="jpa" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeWidth=1.6;" target="database" value="SQL">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e10" edge="1" parent="1" source="controller" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;dashed=1;endArrow=open;endFill=0;strokeWidth=1.4;" target="apiClient" value="JSON response">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="note" parent="1" style="shape=note;whiteSpace=wrap;html=1;size=14;fontSize=12;" value="Voice recognition runs in the browser when supported. Manual entry remains available as a fallback." vertex="1">
+          <mxGeometry height="125" width="100" x="1050" y="250" as="geometry" />
+        </mxCell>
+        <mxCell id="note2" parent="1" style="shape=note;whiteSpace=wrap;html=1;size=14;fontSize=12;" value="Business modules: Product, Customer, Sales, Inventory, Ledger and Dashboard." vertex="1">
+          <mxGeometry height="130" width="110" x="1045" y="500" as="geometry" />
+        </mxCell>
+        <mxCell id="VAnFKsevI1v39T8eMfIn-9" parent="1" style="rounded=1;whiteSpace=wrap;html=1;roundedPerimeter=1;fillStyle=dashed;fillColor=#fff2cc;strokeColor=#d6b656;" value="" vertex="1">
+          <mxGeometry height="235" width="910" x="110" y="165" as="geometry" />
+        </mxCell>
+        <mxCell id="VAnFKsevI1v39T8eMfIn-10" parent="1" style="whiteSpace=wrap;html=1;labelBorderColor=none;strokeWidth=1;" value="&lt;font style=&quot;font-size: 18px;&quot;&gt;&lt;b&gt;FRONTEND - Reacj + Vite&lt;/b&gt;&lt;/font&gt;" vertex="1">
+          <mxGeometry height="60" width="385" x="375" y="180" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
